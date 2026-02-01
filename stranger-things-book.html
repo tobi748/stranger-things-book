@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stranger Things Book Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ---------- GLOBAL STYLE ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Courier New", monospace;
+}
+
+body {
+  background: radial-gradient(circle at top, #120000, #000);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ---------- NAVBAR ---------- */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.9);
+  border-bottom: 1px solid red;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  z-index: 1000;
+}
+
+nav h1 {
+  color: red;
+  text-shadow: 0 0 10px red;
+  font-size: 22px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav li {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+nav li:hover {
+  color: red;
+  text-shadow: 0 0 8px red;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 48px;
+  color: red;
+  text-shadow: 0 0 20px red;
+  animation: flicker 2s infinite;
+}
+
+.hero p {
+  margin-top: 15px;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* ---------- BOOKS ---------- */
+section {
+  padding: 100px 40px;
+}
+
+section h3 {
+  text-align: center;
+  margin-bottom: 40px;
+  color: red;
+  text-shadow: 0 0 10px red;
+  font-size: 32px;
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.book {
+  background: rgba(255,0,0,0.05);
+  border: 1px solid rgba(255,0,0,0.3);
+  padding: 20px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.book:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px red;
+}
+
+.book h4 {
+  color: red;
+  margin-bottom: 10px;
+}
+
+.book p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.book button {
+  background: black;
+  color: red;
+  border: 1px solid red;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.book button:hover {
+  background: red;
+  color: black;
+}
+
+/* ---------- CART ---------- */
+#cartBtn {
+  background: red;
+  color: black;
+  padding: 8px 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.cart {
+  position: fixed;
+  right: -100%;
+  top: 0;
+  width: 300px;
+  height: 100vh;
+  background: black;
+  border-left: 2px solid red;
+  padding: 20px;
+  transition: 0.4s;
+  z-index: 2000;
+}
+
+.cart h3 {
+  color: red;
+  margin-bottom: 15px;
+}
+
+.cart ul {
+  list-style: none;
+  font-size: 14px;
+}
+
+.cart li {
+  margin-bottom: 10px;
+}
+
+.cart span {
+  color: red;
+}
+
+.cart button {
+  margin-top: 20px;
+  width: 100%;
+  background: red;
+  color: black;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid red;
+  opacity: 0.7;
+}
+
+/* ---------- EFFECTS ---------- */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ---------- PARTICLES ---------- */
+.particle {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  background: red;
+  opacity: 0.4;
+  animation: float 10s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h1>ST Book Store</h1>
+  <ul>
+    <li onclick="scrollToSection('books')">Books</li>
+    <li onclick="toggleCart()">Cart</li>
+  </ul>
+  <button id="cartBtn" onclick="toggleCart()">🛒</button>
+</nav>
+
+<div class="hero">
+  <h2>STRANGER THINGS<br>BOOK STORE</h2>
+  <p>Read What Lurks in the Upside Down</p>
+</div>
+
+<section id="books">
+  <h3>Featured Books</h3>
+  <div class="books">
+    <div class="book">
+      <h4>The Upside Down</h4>
+      <p>A forbidden dimension full of shadows and secrets.</p>
+      <p><span>$12.99</span></p>
+      <button onclick="addToCart('The Upside Down', 12.99)">Add to Cart</button>
+    </div>
+
+    <div class="book">
+      <h4>Hawkins Files</h4>
+      <p>Government experiments and hidden truths.</p>
+      <p><span>$10.99</span></p>
+      <button onclick="addToCart('Hawkins Files', 10.99)">Add to Cart</button>
+    </div>
+
+    <div class="book">
+      <h4>Mind Flayer</h4>
+      <p>The monster that watches from the dark.</p>
+      <p><span>$14.99</span></p>
+      <button onclick="addToCart('Mind Flayer', 14.99)">Add to Cart</button>
+    </div>
+
+    <div class="book">
+      <h4>Eleven</h4>
+      <p>A girl with powers beyond imagination.</p>
+      <p><span>$11.99</span></p>
+      <button onclick="addToCart('Eleven', 11.99)">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<div class="cart" id="cart">
+  <h3>Your Cart</h3>
+  <ul id="cartItems"></ul>
+  <p>Total: <span id="total">$0.00</span></p>
+  <button onclick="toggleCart()">Close</button>
+</div>
+
+<footer>
+  © 2026 Stranger Things Book Store — Inspired by 80s sci-fi horror
+</footer>
+
+<script>
+/* ---------- CART LOGIC ---------- */
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+  cart.push({ name, price });
+  total += price;
+  updateCart();
+}
+
+function updateCart() {
+  const list = document.getElementById("cartItems");
+  list.innerHTML = "";
+  cart.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item.name + " - $" + item.price.toFixed(2);
+    list.appendChild(li);
+  });
+  document.getElementById("total").textContent = "$" + total.toFixed(2);
+}
+
+function toggleCart() {
+  const cartEl = document.getElementById("cart");
+  cartEl.style.right = cartEl.style.right === "0px" ? "-100%" : "0px";
+}
+
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+}
+
+/* ---------- PARTICLES ---------- */
+for (let i = 0; i < 50; i++) {
+  const p = document.createElement("div");
+  p.className = "particle";
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.animationDuration = 5 + Math.random() * 10 + "s";
+  document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
